@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Changed
+- The Orders dashboard widget now needs the “Access Snipcart” permission to show chart data.
+
 ### Fixed
 - Fixed a high-severity authorization vulnerability.
 - Fixed a high-severity control-panel rendering vulnerability.
