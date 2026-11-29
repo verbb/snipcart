@@ -5,14 +5,13 @@ use verbb\snipcart\Snipcart;
 
 use Craft;
 use craft\helpers\DateTimeHelper;
-use craft\web\Controller;
 
 use yii\base\Response;
 
 use DateTime;
 use DateTimeZone;
 
-class ChartsController extends Controller
+class ChartsController extends BaseCpController
 {
     // Public Methods
     // =========================================================================
@@ -27,7 +26,7 @@ class ChartsController extends Controller
 
         if ($range === 'weekly') {
             $startDate = (new DateTime('now'))->modify('-1 week');
-        } else if ($range === 'monthly') {
+        } elseif ($range === 'monthly') {
             $startDate = (new DateTime('now'))->modify('-1 month');
         } else {
             $problem = 'Invalid date range requested.';
@@ -44,7 +43,7 @@ class ChartsController extends Controller
             $chartData = $this->getTotalSales($data);
 
             $formats['currencySymbol'] = Snipcart::$plugin->getSettings()->getDefaultCurrencySymbol();
-        } else if ($type === 'numberOfOrders') {
+        } elseif ($type === 'numberOfOrders') {
             $data = Snipcart::$plugin->getData()->getOrderCount($startDate, $endDate);
             $chartData = $this->getNumberOfOrders($data);
         } else {
@@ -144,7 +143,7 @@ class ChartsController extends Controller
     private function getEndDate(): DateTime
     {
         $endDateParam = Craft::$app->getRequest()->getParam('endDate');
-        
+
         if (!$endDateParam) {
             return new DateTime('now', new DateTimeZone(Craft::$app->getTimeZone()));
         }

@@ -4,11 +4,10 @@ namespace verbb\snipcart\controllers;
 use verbb\snipcart\Snipcart;
 
 use Craft;
-use craft\web\Controller;
 
 use yii\web\Response;
 
-class SubscriptionsController extends Controller
+class SubscriptionsController extends BaseCpController
 {
     // Public Methods
     // =========================================================================

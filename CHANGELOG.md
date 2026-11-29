@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Fixed a high-severity authorization vulnerability.
+
 ## 2.1.11 - 2026-11-17
 
 ### Fixed

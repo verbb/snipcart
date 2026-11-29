@@ -6,11 +6,10 @@ use verbb\snipcart\Snipcart;
 
 use Craft;
 use craft\helpers\UrlHelper;
-use craft\web\Controller;
 
 use yii\web\Response;
 
-class DiscountsController extends Controller
+class DiscountsController extends BaseCpController
 {
     // Public Methods
     // =========================================================================
@@ -48,7 +47,7 @@ class DiscountsController extends Controller
                     'discount' => $discount,
                 ],
             ]);
-        } else if (!$discount->validate()) {
+        } elseif (!$discount->validate()) {
             Craft::$app->getUrlManager()->setRouteParams([
                 'variables' => [
                     'discount' => $discount,
@@ -56,7 +55,7 @@ class DiscountsController extends Controller
             ]);
 
             Craft::$app->getSession()->setError('Invalid Discount details.');
-        } else if (Snipcart::$plugin->getDiscounts()->createDiscount($discount)) {
+        } elseif (Snipcart::$plugin->getDiscounts()->createDiscount($discount)) {
             Craft::$app->getSession()->setNotice('Discount saved.');
         } else {
             Craft::$app->getSession()->setError('Failed to save Discount.');

@@ -5,13 +5,12 @@ use verbb\snipcart\Snipcart;
 
 use Craft;
 use craft\helpers\DateTimeHelper;
-use craft\web\Controller;
 
 use yii\web\Response;
 
 use DateTime;
 
-class OrdersController extends Controller
+class OrdersController extends BaseCpController
 {
     // Constants
     // =========================================================================
@@ -52,7 +51,7 @@ class OrdersController extends Controller
     {
         $order = Snipcart::$plugin->getOrders()->getOrder($orderId);
         $orderRefunds = Snipcart::$plugin->getOrders()->getOrderRefunds($orderId);
-        
+
         return $this->renderTemplate('snipcart/cp/orders/detail', [
             'order' => $order,
             'orderRefunds' => $orderRefunds,

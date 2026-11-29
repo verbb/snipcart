@@ -6,14 +6,13 @@ use verbb\snipcart\Snipcart;
 
 use Craft;
 use craft\helpers\DateTimeHelper;
-use craft\web\Controller;
 
 use yii\web\Response;
 
 use DateTime;
 use DateTimeZone;
 
-class OverviewController extends Controller
+class OverviewController extends BaseCpController
 {
     // Public Methods
     // =========================================================================
@@ -101,7 +100,7 @@ class OverviewController extends Controller
     private function getStartDate(): DateTime
     {
         $startDateParam = Craft::$app->getRequest()->getParam('startDate');
-        
+
         if (!$startDateParam) {
             return (new DateTime('now', new DateTimeZone(Craft::$app->getTimeZone())))
                 ->modify('-1 month');
