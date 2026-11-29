@@ -4,6 +4,7 @@
 
 ### Fixed
 - Fixed a high-severity authorization vulnerability.
+- Fixed a high-severity control-panel rendering vulnerability.
 - Fixed discount creation accepting properties that are not supported by the control-panel form.
 
 ## 1.7.0 - 2023-12-12
