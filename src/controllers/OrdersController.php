@@ -6,12 +6,12 @@ use craft\helpers\DateTimeHelper;
 use DateTime;
 use Craft;
 
-class OrdersController extends \craft\web\Controller
+class OrdersController extends BaseCpController
 {
-    const START_DATE_PARAM = 'startDate';
-    const START_DATE_SESSION_KEY = 'snipcartStartDate';
-    const END_DATE_PARAM = 'endDate';
-    const END_DATE_SESSION_KEY = 'snipcartEndDate';
+    public const START_DATE_PARAM = 'startDate';
+    public const START_DATE_SESSION_KEY = 'snipcartStartDate';
+    public const END_DATE_PARAM = 'endDate';
+    public const END_DATE_SESSION_KEY = 'snipcartEndDate';
 
     /**
      * Displays paginated list of orders.

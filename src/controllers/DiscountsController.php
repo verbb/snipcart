@@ -6,7 +6,7 @@ use verbb\snipcart\Snipcart;
 use craft\helpers\UrlHelper;
 use Craft;
 
-class DiscountsController extends \craft\web\Controller
+class DiscountsController extends BaseCpController
 {
     /**
      * Displays discounts, which don’t come paginated.

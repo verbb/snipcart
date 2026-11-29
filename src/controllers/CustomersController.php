@@ -4,10 +4,10 @@ namespace verbb\snipcart\controllers;
 use verbb\snipcart\Snipcart;
 use Craft;
 
-class CustomersController extends \craft\web\Controller
+class CustomersController extends BaseCpController
 {
-    const SEARCH_KEYWORD_PARAM = 'searchKeywords';
-    const SEARCH_KEYWORD_SESSION_KEY = 'snipcartSearchKeywords';
+    public const SEARCH_KEYWORD_PARAM = 'searchKeywords';
+    public const SEARCH_KEYWORD_SESSION_KEY = 'snipcartSearchKeywords';
 
     /**
      * Displays paginated list of customers.

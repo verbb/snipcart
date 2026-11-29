@@ -4,7 +4,7 @@ namespace verbb\snipcart\controllers;
 use verbb\snipcart\Snipcart;
 use Craft;
 
-class SubscriptionsController extends \craft\web\Controller
+class SubscriptionsController extends BaseCpController
 {
     /**
      * Displays paginated list of subscriptions.

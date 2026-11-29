@@ -8,7 +8,7 @@ use DateTimeZone;
 use DateTime;
 use Craft;
 
-class OverviewController extends \craft\web\Controller
+class OverviewController extends BaseCpController
 {
     /**
      * Displays store overview.
@@ -84,7 +84,7 @@ class OverviewController extends \craft\web\Controller
                 $defaultCurrency
             );
         }
-        
+
         return [ 'stats' => $stats ];
     }
 
@@ -127,7 +127,7 @@ class OverviewController extends \craft\web\Controller
                 $item['statistics']['ordersAmount'] = FormatHelper::formatCurrency($item['statistics']['ordersAmount']);
             }
         }
-        
+
         return [
             'startDate' => $startDate,
             'endDate'   => $endDate,

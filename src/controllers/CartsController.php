@@ -6,7 +6,7 @@ use craft\helpers\UrlHelper;
 use craft\helpers\DateTimeHelper;
 use Craft;
 
-class CartsController extends \craft\web\Controller
+class CartsController extends BaseCpController
 {
     /**
      * Displays paginated list of abandoned carts.

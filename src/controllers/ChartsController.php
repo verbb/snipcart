@@ -8,7 +8,7 @@ use DateTimeZone;
 use DateTime;
 use craft\helpers\DateTimeHelper;
 
-class ChartsController extends \craft\web\Controller
+class ChartsController extends BaseCpController
 {
     /**
      * Fetches order data JSON for the Dashboard widget's chart.
@@ -31,6 +31,7 @@ class ChartsController extends \craft\web\Controller
         } else {
             $problem = 'Invalid date range requested.';
             Craft::error($problem, 'snipcart');
+
             return $this->asJson($problem);
         }
 
@@ -48,6 +49,7 @@ class ChartsController extends \craft\web\Controller
         } else {
             $problem = 'Invalid chart type requested.';
             Craft::error($problem, 'snipcart');
+
             return $this->asJson($problem);
         }
 
@@ -162,7 +164,7 @@ class ChartsController extends \craft\web\Controller
         if ($startDateParam && is_string($startDateParam)) {
             return DateTimeHelper::toDateTime([ 'date' => $startDateParam ]);
         }
-        
+
         return (new DateTime('now', new DateTimeZone(Craft::$app->getTimeZone())))
             ->modify('-1 month');
     }
