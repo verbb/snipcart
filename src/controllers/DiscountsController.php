@@ -11,29 +11,6 @@ use yii\web\Response;
 
 class DiscountsController extends BaseCpController
 {
-    // Constants
-    // =========================================================================
-
-    // Only the fields the control panel form submits are passed to the model.
-    private const CREATE_ATTRIBUTES = [
-        'name',
-        'expires',
-        'maxNumberOfUsages',
-        'trigger',
-        'code',
-        'itemId',
-        'totalToReach',
-        'type',
-        'amount',
-        'productIds',
-        'rate',
-        'alternatePrice',
-        'shippingDescription',
-        'shippingCost',
-        'shippingGuaranteedDaysToDelivery',
-    ];
-
-
     // Public Methods
     // =========================================================================
 
@@ -60,10 +37,9 @@ class DiscountsController extends BaseCpController
     {
         $this->requirePostRequest();
 
-        $params = array_intersect_key(
-            Craft::$app->getRequest()->post(),
-            array_flip(self::CREATE_ATTRIBUTES),
-        );
+        $params = Craft::$app->getRequest()->post();
+
+        unset($params['CRAFT_CSRF_TOKEN'], $params['action']);
 
         if (!$discount = new Discount($params)) {
             Craft::$app->getUrlManager()->setRouteParams([
