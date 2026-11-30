@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.1.12 - 2026-11-30
 
 ### Changed
 - The Orders dashboard widget now needs the “Access Snipcart” permission to show chart data.
