@@ -6,8 +6,8 @@
 - The Orders dashboard widget now needs the “Access Snipcart” permission to show chart data.
 
 ### Fixed
-- Fixed a high-severity authorization vulnerability.
-- Fixed a high-severity control-panel rendering vulnerability.
+- Fixed a high-severity authorization vulnerability. ([GHSA-v838-rcc8-h53w](https://github.com/verbb/snipcart/security/advisories/GHSA-v838-rcc8-h53w))
+- Fixed a high-severity control-panel rendering vulnerability. ([GHSA-xqvm-jx9x-f8j5](https://github.com/verbb/snipcart/security/advisories/GHSA-xqvm-jx9x-f8j5))
 
 ## 2.1.11 - 2026-11-17
 
