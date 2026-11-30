@@ -69,8 +69,8 @@
 - Route plugin settings through the plugin’s authorized settings controller.
 
 ### Fixed
-- Fixed a high-severity authorization vulnerability.
-- Fixed a high-severity control-panel rendering vulnerability.
+- Fixed a high-severity authorization vulnerability. ([GHSA-v838-rcc8-h53w](https://github.com/verbb/snipcart/security/advisories/GHSA-v838-rcc8-h53w))
+- Fixed a high-severity control-panel rendering vulnerability. ([GHSA-xqvm-jx9x-f8j5](https://github.com/verbb/snipcart/security/advisories/GHSA-xqvm-jx9x-f8j5))
 - Fixed a high-severity external service transport vulnerability.
 - Fixed discount creation accepting properties that are not supported by the control-panel form.
 
