@@ -84,14 +84,26 @@ class SnipcartVariable
         return FieldHelper::getProductInfo($element);
     }
 
-    public function cartLink(string $text = null, bool $showCount = true, bool $showPrice = false): Markup
+    public function cartLink(array|string|null $text = null, bool $showCount = true, bool $showPrice = false): Markup
     {
         $settings = Snipcart::$plugin->getSettings();
+
+        // An array of options can be passed in place of the positional arguments
+        $options = [];
+
+        if (is_array($text)) {
+            $options = $text;
+            $text = $options['text'] ?? null;
+            $showCount = (bool)($options['showCount'] ?? true);
+            $showPrice = (bool)($options['showPrice'] ?? false);
+        }
 
         return $this->renderTemplate('snipcart/front-end/cart-link', [
             'text' => $text,
             'showCount' => $showCount,
             'showPrice' => $showPrice,
+            'classes' => (array)($options['classes'] ?? []),
+            'href' => $options['href'] ?? '#',
             'publicApiKey' => $settings->getPublicKey(),
         ]);
     }

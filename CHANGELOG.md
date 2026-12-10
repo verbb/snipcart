@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Added `classes` and `href` options to `craft.snipcart.cartLink()`, which now also accepts an object of options. ([#65](https://github.com/verbb/snipcart/issues/65))
+
 ## 3.1.0 - 2026-11-24
 
 ### Added

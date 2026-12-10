@@ -58,6 +58,24 @@ It takes three optional arguments, in this order:
 {{ craft.snipcart.cartLink('Your Cart', true, true) }}
 ```
 
+You can also pass a single object of options instead. Along with `text`, `showCount` and `showPrice`, it takes `classes`, an array of extra classes for the link, and `href`, which defaults to `#`.
+
+```twig
+{{ craft.snipcart.cartLink({
+    text: 'Your Cart',
+    showPrice: true,
+    classes: ['btn', 'btn-primary'],
+}) }}
+```
+
+The buttons inside the cart and checkout are part of Snipcart's own interface, so their classes can't be set here. To change their markup, point Snipcart to your own [template overrides](https://docs.snipcart.com/v3/setup/customization) with the `templatesUrl` option. Use a static HTML file in your web root, since Snipcart's templates use the same `{{ }}` syntax as Twig.
+
+```twig
+{{ craft.snipcart.cartJs({
+    templatesUrl: url('snipcart-templates.html'),
+}) }}
+```
+
 ## Showing Prices in Your Store's Currency
 
 Snipcart shows prices in the cart itself, but your product pages show them too. `craft.snipcart.getProductInfo(element)` returns the Product Details field value of any element that has one, so you don't need to know the field's handle. It returns `null` when the element's field layout has no Product Details field. `craft.snipcart.formatCurrency(value, currency)` formats an amount as currency, and `craft.snipcart.defaultCurrency` returns your store's default currency code, such as `usd`.
