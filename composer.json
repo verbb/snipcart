@@ -51,7 +51,10 @@
     },
     "scripts": {
         "test:models": "@php tests/regression/model-types.php",
-        "test:shipstation": "@php tests/regression/shipstation-rates.php"
+        "test:shipstation": [
+            "@php tests/regression/shipstation-rates.php",
+            "@php tests/regression/shipstation-orders.php"
+        ]
     },
     "config": {
         "sort-packages": true

@@ -8,7 +8,7 @@
     'Order Email': order.email,
 } %}
 
-{% if providerOrders.shipStation.orderId is defined %}
+{% if providerOrders.shipStation.orderId ?? null %}
     {% set primaryDetails = primaryDetails | merge({
         'ShipStation #': providerOrders.shipStation.orderId,
     }) %}

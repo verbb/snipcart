@@ -4,8 +4,14 @@ namespace verbb\snipcart\providers\shipstation;
 use verbb\snipcart\Snipcart;
 use verbb\snipcart\base\ShippingProvider;
 use verbb\snipcart\helpers\ModelHelper;
+use verbb\snipcart\models\shipstation\Address;
+use verbb\snipcart\models\shipstation\AdvancedOptions;
 use verbb\snipcart\models\shipstation\Dimensions;
+use verbb\snipcart\models\shipstation\InsuranceOptions;
+use verbb\snipcart\models\shipstation\InternationalOptions;
+use verbb\snipcart\models\shipstation\ItemOption;
 use verbb\snipcart\models\shipstation\Order;
+use verbb\snipcart\models\shipstation\OrderItem;
 use verbb\snipcart\models\shipstation\Rate;
 use verbb\snipcart\models\shipstation\Weight;
 use verbb\snipcart\models\snipcart\Order as SnipcartOrder;
@@ -168,13 +174,7 @@ class ShipStation extends ShippingProvider
 
     public function getOrderById($providerId): ?Order
     {
-        $responseData = $this->get("order/$providerId");
-
-        if (!empty($responseData)) {
-            return new Order($responseData);
-        }
-
-        return null;
+        return $this->populateOrder($this->get("order/$providerId"));
     }
 
     public function getOrderBySnipcartInvoice(string $snipcartInvoice): ?Order
@@ -182,7 +182,7 @@ class ShipStation extends ShippingProvider
         $responseData = $this->get("orders?orderNumber=$snipcartInvoice");
 
         if ((is_countable($responseData->orders) ? count($responseData->orders) : 0) === 1) {
-            return new Order($responseData->orders[0]);
+            return $this->populateOrder($responseData->orders[0]);
         }
 
         return null;
@@ -217,11 +217,59 @@ class ShipStation extends ShippingProvider
         return $shipmentInfo;
     }
 
-    private function sendOrder(Order $order): Order
+    private function sendOrder(Order $order): ?Order
     {
-        $responseData = $this->post('orders/createorder', $order->getPayloadForPost());
+        // ShipStation updates the order with a matching `orderKey` rather than creating another, so sending again is safe.
+        return $this->populateOrder($this->post('orders/createorder', $order->getPayloadForPost()));
+    }
 
-        return new Order($responseData);
+    private function populateOrder(mixed $responseData): ?Order
+    {
+        // A failed request has already been logged, and has no response data.
+        if (empty($responseData)) {
+            return null;
+        }
+
+        // Responses are decoded as nested objects, but the models need arrays. Null values are left out
+        // because several setters don't accept them, and unknown properties are removed at each level.
+        $data = $this->withoutNulls(Json::decode(Json::encode($responseData)));
+
+        $models = [
+            'billTo' => Address::class,
+            'shipTo' => Address::class,
+            'weight' => Weight::class,
+            'dimensions' => Dimensions::class,
+            'insuranceOptions' => InsuranceOptions::class,
+            'internationalOptions' => InternationalOptions::class,
+            'advancedOptions' => AdvancedOptions::class,
+        ];
+
+        foreach ($models as $attribute => $class) {
+            if (isset($data[$attribute])) {
+                $data[$attribute] = ModelHelper::safePopulateModel($data[$attribute], $class);
+            }
+        }
+
+        foreach (($data['items'] ?? []) as $key => $item) {
+            $item = $this->withoutNulls($item);
+
+            if (isset($item['weight'])) {
+                $item['weight'] = ModelHelper::safePopulateModel($item['weight'], Weight::class);
+            }
+
+            if (isset($item['options'])) {
+                $item['options'] = ModelHelper::safePopulateArrayWithModels($item['options'], ItemOption::class);
+            }
+
+            $data['items'][$key] = ModelHelper::safePopulateModel($item, OrderItem::class);
+        }
+
+        return ModelHelper::safePopulateModel($data, Order::class);
+    }
+
+    private function withoutNulls(array $data): array
+    {
+        return array_filter($data, fn($value) => $value !== null);
     }
 
     private function getOrderWeight(SnipcartOrder $snipcartOrder, Package $package): Weight
@@ -244,12 +292,22 @@ class ShipStation extends ShippingProvider
 
     private function getOrderNotes(?array $customFields): ?string
     {
-        return $this->getValueFromCustomFields($customFields, Snipcart::$plugin->getSettings()->orderCommentsFieldName, true);
+        return $this->getNoteFromCustomFields($customFields, Snipcart::$plugin->getSettings()->orderCommentsFieldName);
     }
 
     private function getGiftNote(?array $customFields): ?string
     {
-        return $this->getValueFromCustomFields($customFields, Snipcart::$plugin->getSettings()->orderGiftNoteFieldName, true);
+        return $this->getNoteFromCustomFields($customFields, Snipcart::$plugin->getSettings()->orderGiftNoteFieldName);
+    }
+
+    private function getNoteFromCustomFields(?array $customFields, ?string $fieldName): ?string
+    {
+        // The field name settings are optional, so there's no note to look for when they're empty.
+        if (!$fieldName) {
+            return null;
+        }
+
+        return $this->getValueFromCustomFields($customFields, $fieldName, true);
     }
 
     private function getShipStationRatesForOrder(SnipcartOrder $snipcartOrder, Package $package): array

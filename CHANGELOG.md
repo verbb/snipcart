@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Fixed completed orders not being sent to ShipStation when the order comments or gift note field name setting is empty, or when an item has no custom fields.
+- Fixed completed orders failing after they were sent to ShipStation, which stopped inventory from being reduced and notification emails from being sent.
+- Fixed the `snipcart/verify/check-orders` console command failing when an order exists in ShipStation.
+- Fixed the admin order notification email showing an empty ShipStation number when the order couldn’t be sent to ShipStation.
+
 ## 3.2.0 - 2026-12-11
 
 ### Added

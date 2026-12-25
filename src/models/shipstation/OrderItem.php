@@ -62,7 +62,7 @@ class OrderItem extends Model
         return $this->_options;
     }
 
-    public function setOptions(array $options): void
+    public function setOptions(?array $options): void
     {
         $this->_options = $options ?? [];
     }
