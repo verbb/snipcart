@@ -103,7 +103,7 @@ class ProductDetails extends Field
         return $value;
     }
 
-    public function getContentGqlType(): array
+    public function getContentGqlType(): Type|array
     {
         $typeName = $this->handle . '_SnipcartField';
 
@@ -112,7 +112,11 @@ class ProductDetails extends Field
                 'name' => $typeName,
                 'fields' => [
                     'sku' => Type::string(),
-                    'price' => Type::float(),
+                    'price' => [
+                        'type' => Type::float(),
+                        // A price left blank is stored as an empty string, which isn't a valid float.
+                        'resolve' => fn(ProductDetailsModel $source) => $source->price === '' ? null : $source->price,
+                    ],
                     'shippable' => Type::boolean(),
                     'taxable' => Type::boolean(),
                     'weight' => Type::float(),

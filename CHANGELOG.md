@@ -8,6 +8,7 @@
 - Fixed the `snipcart/verify/check-orders` console command failing when an order exists in ShipStation.
 - Fixed the admin order notification email showing an empty ShipStation number when the order couldn’t be sent to ShipStation.
 - Fixed an error when saving settings once a notification email address is set.
+- Fixed an error when querying Product Details fields with GraphQL, including when the price is blank.
 
 ## 3.2.0 - 2026-12-11
 
