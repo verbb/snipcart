@@ -5,6 +5,7 @@ require $vendor . '/autoload.php';
 require_once $vendor . '/yiisoft/yii2/Yii.php';
 require_once $vendor . '/craftcms/cms/src/Craft.php';
 
+use verbb\snipcart\models\Settings;
 use verbb\snipcart\models\ShippingQuoteLog;
 use verbb\snipcart\models\shipstation\OrderItem;
 use verbb\snipcart\models\snipcart\CustomerStatistics;
@@ -42,4 +43,12 @@ $item->name = 'Example item';
 $check($item->name === 'Example item', 'ShipStation item names must accept strings.');
 $statistics = new CustomerStatistics(['ordersCount' => 2, 'ordersAmount' => 19.5]);
 $check($statistics->ordersCount === 2 && $statistics->ordersAmount === 19.5, 'Customer totals must hydrate from API data.');
+$settings = new Settings();
+
+foreach ([['store@example.com'], [['email' => ' store@example.com ']]] as $emails) {
+    $settings->notificationEmails = $emails;
+    $settings->beforeValidate();
+    $check($settings->notificationEmails === ['store@example.com'], 'Notification emails must accept plain addresses and table rows.');
+}
+
 echo "Passed $checks model regression checks on PHP " . PHP_VERSION . ".\n";

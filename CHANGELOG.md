@@ -7,6 +7,7 @@
 - Fixed completed orders failing after they were sent to ShipStation, which stopped inventory from being reduced and notification emails from being sent.
 - Fixed the `snipcart/verify/check-orders` console command failing when an order exists in ShipStation.
 - Fixed the admin order notification email showing an empty ShipStation number when the order couldn’t be sent to ShipStation.
+- Fixed an error when saving settings once a notification email address is set.
 
 ## 3.2.0 - 2026-12-11
 

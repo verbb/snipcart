@@ -177,7 +177,8 @@ class Settings extends Model
             $arrayFromTableData = [];
 
             foreach ($this->notificationEmails as $notificationEmail) {
-                $email = array_values($notificationEmail)[0] ?? '';
+                // The settings form submits table rows, but saved settings and config files use plain addresses
+                $email = is_array($notificationEmail) ? (array_values($notificationEmail)[0] ?? '') : $notificationEmail;
 
                 if ($email) {
                     $arrayFromTableData[] = trim($email);
