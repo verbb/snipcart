@@ -9,6 +9,7 @@
 - Fixed the admin order notification email showing an empty ShipStation number when the order couldn’t be sent to ShipStation.
 - Fixed an error when saving settings once a notification email address is set.
 - Fixed an error when querying Product Details fields with GraphQL, including when the price is blank.
+- Fixed Product Details prices being saved with thousands separators or a localised decimal symbol. Prices already saved this way are corrected the next time their entry is saved in the control panel.
 
 ## 3.2.0 - 2026-12-11
 

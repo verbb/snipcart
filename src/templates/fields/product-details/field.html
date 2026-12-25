@@ -23,14 +23,21 @@
     {% endif %}
     
     {% set value = value[fieldName] ?? '' %}
-    {% if options['isCurrency'] is defined and options['isCurrency'] %}
+    {% set isCurrency = options['isCurrency'] ?? false %}
+
+    {% if isCurrency %}
         {% set value = value | number %}
     {% endif %}
 
     <div class="input{% if errors | length %} errors{% endif %}">
+        {% if isCurrency %}
+            {# The value is formatted for this locale, so it's needed to turn it back into a number #}
+            {{ hiddenInput(subfieldName ~ '[locale]', craft.app.formattingLocale.id) }}
+        {% endif %}
+
         {{- forms.text({
             id: fieldName,
-            name: subfieldName,
+            name: isCurrency ? subfieldName ~ '[value]' : subfieldName,
             class: fieldClasses | join(' '),
             errors: errors,
             value: value,

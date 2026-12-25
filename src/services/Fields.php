@@ -9,6 +9,7 @@ use Craft;
 use craft\base\Component;
 use craft\base\ElementInterface;
 use craft\elements\Entry;
+use craft\helpers\Localization;
 
 use stdClass;
 
@@ -65,11 +66,19 @@ class Fields extends Component
         $elementId = $element->id;
 
         if (is_array($value)) {
-            $model = new ProductDetailsModel();
-            $model->setAttributes(array_intersect_key(
+            $attributes = array_intersect_key(
                 $value,
                 array_flip(self::PRODUCT_DETAILS_INPUT_ATTRIBUTES),
-            ), false);
+            );
+
+            // The field input formats the price for the editor's locale and submits that locale with it, so that `1,299`
+            // is stored as `1299`. A plain price, such as one set in PHP or a front-end form, is stored as it is.
+            if (is_array($attributes['price'] ?? null)) {
+                $attributes['price'] = Localization::normalizeNumber($attributes['price']['value'] ?? null, $attributes['price']['locale'] ?? null);
+            }
+
+            $model = new ProductDetailsModel();
+            $model->setAttributes($attributes, false);
 
             $model->fieldId = $field->id;
             $model->siteId = $siteId;
