@@ -136,12 +136,14 @@ class ProductDetails extends Model
     public function hasDimensions(ProductDetails $model = null): bool
     {
         $instance = $model ?? $this;
+
         return ! empty($instance->length) || ! empty($instance->width) || ! empty($instance->height);
     }
 
     public function hasAllDimensions(ProductDetails $model = null): bool
     {
         $instance = $model ?? $this;
+
         return ! empty($instance->length) && ! empty($instance->width) && ! empty($instance->height);
     }
 
@@ -254,8 +256,9 @@ class ProductDetails extends Model
             'data-item-price' => is_array($price) ? Json::encode($price) : $price,
             'data-item-url' => $url,
             'data-item-quantity' => $quantity,
-            'data-item-taxable' => $this->taxable ? true : false,
-            'data-item-shippable' => $this->shippable ? true : false,
+            // Snipcart reads these as strings. They're left out when they're off, which Snipcart treats as on.
+            'data-item-taxable' => $this->taxable ? 'true' : null,
+            'data-item-shippable' => $this->shippable ? 'true' : null,
         ];
 
         if ($this->shippable) {
@@ -271,7 +274,7 @@ class ProductDetails extends Model
             $index = $key + 1;
 
             $options["data-item-custom$index-name"] = $customOption['name'] ?? '';
-            $options["data-item-custom$index-required"] = ($customOption['required'] ?? null) ? true : false;
+            $options["data-item-custom$index-required"] = ($customOption['required'] ?? null) ? 'true' : 'false';
 
             $optionsData = [];
 
