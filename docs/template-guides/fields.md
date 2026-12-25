@@ -25,13 +25,22 @@ The default markup will look something like this without any [customization](doc
     data-item-price="12.99"
     data-item-url="https://craftcms.dev/products/to-slay-mockingbird"
     data-item-quantity="1"
-    data-item-taxable="false"
+    data-item-taxable="true"
     data-item-shippable="true"
     data-item-width="13"
     data-item-length="21"
     data-item-height="3"
     data-item-weight="3"
 >Buy Now</a>
+```
+
+The `data-item-taxable` and `data-item-shippable` attributes are only included when the product's **Taxable** and **Shippable** options are on. Snipcart treats an item without them as taxable and shippable, so pass both values yourself if you have products that shouldn't be taxed or shipped:
+
+```twig
+{{ entry.productDetails.getBuyNowButton({
+    'data-item-taxable': entry.productDetails.taxable ? 'true' : 'false',
+    'data-item-shippable': entry.productDetails.shippable ? 'true' : 'false',
+}) }}
 ```
 
 ## Custom Attributes
@@ -152,29 +161,29 @@ A key/value JSON array can also be used to define prices in different currencies
 
 
 ## Querying Elements by Product Details
-You can query elements by information stored in the Product Details field. For example, you can grab `products` entries that have inventory:
+You can query elements by the SKU stored in the Product Details field. For example, you can get the `products` entry with a particular SKU:
 
 ```twig
-{% set availableProducts = craft.entries()
+{% set product = craft.entries()
     .section('products')
-    .productDetails({ inventory: '> 0' })
-    .all() %}
+    .productDetails({ sku: 'fancy-hat' })
+    .one() %}
 ```
 
-Or get items that are not shippable:
+The SKU is the only value you can use in an element query. To narrow results by another value, such as inventory, price or whether an item is shippable, filter the entries after fetching them. This gets the products that have inventory:
 
 ```twig
 {% set availableProducts = craft.entries()
     .section('products')
-    .productDetails({ shippable: false })
-    .all() %}
+    .all()
+    |filter(entry => entry.productDetails.inventory > 0) %}
 ```
 
-Or all items more than $50 but less than $1,000:
+This gets the products that cost more than $50 but less than $1,000:
 
 ```twig
-{% set availableProducts = craft.entries()
+{% set midRangeProducts = craft.entries()
     .section('products')
-    .productDetails({ price: '> 50', price: '< 1000' })
-    .all() %}
+    .all()
+    |filter(entry => entry.productDetails.price > 50 and entry.productDetails.price < 1000) %}
 ```

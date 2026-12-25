@@ -10,7 +10,7 @@ Use the `init()` function of a custom module to listen for changes to product in
 ```php
 Event::on(Products::class, Products::EVENT_PRODUCT_INVENTORY_CHANGE, function(InventoryEvent $event) {
     // fetch product detail info regardless of the field handle
-    $productDetails = FieldHelper::getProductInfo($event->entry);
+    $productDetails = FieldHelper::getProductInfo($event->element);
     
     // adjusted inventory = current + delta
     $newQuantity = $productDetails->inventory + $event->quantity;
@@ -19,7 +19,7 @@ Event::on(Products::class, Products::EVENT_PRODUCT_INVENTORY_CHANGE, function(In
     if ($newQuantity < 10) {
         $message = new Message();
         $message->setTo('mrmanager@suddenvalley.biz');
-        $message->setSubject($event->entry->title . ' stock is low!');
+        $message->setSubject($event->element->title . ' stock is low!');
         $message->setHtmlBody("<p>Re-stock soon! There are {$newQuantity} units left.</p>");
 
         Craft::$app->mailer->send($message);
@@ -49,29 +49,16 @@ Let's say we're selling coffee and we'd like customers to be able to select the 
 #### 1. Add a Select Menu and [Buy Button](docs:template-guides/fields) to Your Template.
 
 ```twig
-{% set grinds = [
-    { label: 'Small', value: 10 },
-    { label: 'Medium', value: 15 },
-    { label: 'Large', value: 20 },
-] %}
+{% set grinds = ['Whole Bean', 'French Press', 'Espresso'] %}
 
 <div class="product-detail">
     <label>{{ "Select a Grind" | t }}</label>
 
     <select class="grind-select" name="data-item-custom1">
         {% for grind in grinds %}
-            <option value="{{ grind.value }}">
-                {{ grind.label }}
-            </option>
+            <option value="{{ grind }}">{{ grind }}</option>
         {% endfor %}
     </select>
-
-    {# Build custom options for "name" and "price" #}
-    {% set customOptions = [] %}
-
-    {% for grind in grinds %}
-        {% set customOptions = customOptions | merge([grind.label]) %}
-    {% endfor %}
 
     {{ coffee.productDetails.getBuyNowButton({
         classes: ['btn'],
@@ -80,14 +67,14 @@ Let's say we're selling coffee and we'd like customers to be able to select the 
             {
                 name: 'Grind',
                 required: true,
-                options: customOptions,
+                options: grinds,
             }
         ]
     }) }}
 </div>
 ```
 
-The resulting markup will look something like this. Note the `data-item-custom1` name we gave to the selector.
+The resulting markup will look something like this. Note the `data-item-custom1` name we gave to the selector. Each `<option>` value has to match one of the names in `data-item-custom1-options`.
 
 ```html
 <div class="product-detail">
@@ -96,9 +83,7 @@ The resulting markup will look something like this. Note the `data-item-custom1`
     <select class="grind-select" name="data-item-custom1">
         <option value="Whole Bean">Whole Bean</option>
         <option value="French Press">French Press</option>
-        <option value="Cone Drip Filter">Cone Drip Filter</option>
         <option value="Espresso">Espresso</option>
-        <option value="Turkish">Turkish</option>
     </select>
 
     <a href="#"
@@ -108,7 +93,7 @@ The resulting markup will look something like this. Note the `data-item-custom1`
         data-item-price="12.50"
         data-item-url="https://craftcms.dev/products/house-blend"
         data-item-quantity="1"
-        data-item-taxable="false"
+        data-item-taxable="true"
         data-item-shippable="true"
         data-item-width="13"
         data-item-length="20"
@@ -116,7 +101,7 @@ The resulting markup will look something like this. Note the `data-item-custom1`
         data-item-weight="390"
         data-item-custom1-name="Grind" 
         data-item-custom1-required="true" 
-        data-item-custom1-options="Whole Bean[+0]|French Press[+0]|Cone Drip Filter[+0]|Espresso[+0]|Turkish[+0]"
+        data-item-custom1-options="Whole Bean|French Press|Espresso"
     >Add to Cart</a>
 </div>
 ```
@@ -130,7 +115,7 @@ This example will work with `data-item-custom*` properties as well as standard o
 
 ```js
 // find matching attribute and set its value
-$('.option select').unbind('change').change(function(e){
+$('.product-detail select').unbind('change').change(function(e){
     var $addButton = $(this).closest('.product-detail').find('.snipcart-add-item');
     var changedAttribute = $(this).attr('name');
 

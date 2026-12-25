@@ -27,7 +27,7 @@ public function init(): void
 }
 ```
 
-This calls our own custom function called `modifyShippingRates()`, which looks at order details and gives back an array of rates. (This logic could all live inside of `function(WebhookEvent $event) {}`, but it'll be tidier to separate things a bit.)
+This calls our own custom function called `modifyShippingRates()`, which looks at order details and gives back an array of rates. (This logic could all live inside of `function(ShippingRateEvent $event) {}`, but it'll be tidier to separate things a bit.)
 
 That function, also in our base Module class—even though it could live anywhere—might look like this:
 
@@ -43,11 +43,18 @@ private function modifyShippingRates($rates, $order, $package): array
     $filteredRates = []; // we'll populate and return this
 
     foreach ($rates as $rate) {
+        $allowed = true;
+
         foreach ($disallow as $notAllowed) {
-            // allow the rate if the disallowed string is *not* in the rate description
-            if (stripos($rate->description, $notAllowed) === false) {
-                $filteredRates[] = $rate;
+            // skip the rate if any disallowed string is in its description
+            if (stripos($rate->description, $notAllowed) !== false) {
+                $allowed = false;
+                break;
             }
+        }
+
+        if ($allowed) {
+            $filteredRates[] = $rate;
         }
     }
 
@@ -65,7 +72,7 @@ private function modifyShippingRates($rates, $order, $package): array
 {
     $numberOfOrderItems = count($order->items);
 
-    if ($order->items === 1) {
+    if ($numberOfOrderItems === 1) {
         foreach ($order->items as $item) {
             if ($item->name === 'Trombone')  {
                 $rates[] = new ShippingRate([

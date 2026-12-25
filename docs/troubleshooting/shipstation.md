@@ -18,4 +18,10 @@ Snipcart SNIP-5558 … ShipStation [✓]
 Finished in 3.0893619060516 seconds.
 ```
 
-If the order does not exist in ShipStation, the plugin will attempt to re-feed it again. Any admin email addresses established in the plugin settings will receive an email summary of the missing ShipStation orders and results of the re-feed attempt.
+If an order doesn't exist in ShipStation and was created within the [`reFeedAttemptWindow`](docs:get-started/configuration#refeedattemptwindow) setting (15 minutes by default), the plugin sends it again. To send older missing orders too, pass `1` as the first argument:
+
+```shell
+./craft snipcart/verify/check-orders 1
+```
+
+Any admin email addresses established in the plugin settings will receive an email summary of the missing ShipStation orders and results of sending them again.

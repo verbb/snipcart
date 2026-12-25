@@ -15,6 +15,8 @@ The event receives the `order` and the `package` that will be used to request ra
 
 To reject the request, set `$event->isValid` to `false` and optionally set `$event->errors` to an array of `['key' => 'error key', 'message' => 'error message']` arrays. Snipcart stops before requesting or returning any rates and sends your errors back to Snipcart, which shows them at checkout. Without your own errors, a generic error is returned.
 
+This event is also triggered when a completed order is sent to ShipStation, so that your package's dimensions and weight are used for the shipment. It can be triggered more than once for the same order. Only reject the event for rate requests, because rejecting it for a completed order stops the webhook before inventory is adjusted and notification emails are sent. A completed order has a `completionDate`, which the example checks for.
+
 ```php
 use verbb\snipcart\events\ShippingRateEvent;
 use verbb\snipcart\services\Orders;
@@ -24,7 +26,7 @@ Event::on(Orders::class, Orders::EVENT_BEFORE_REQUEST_SHIPPING_RATES, function(S
     $order = $event->order;
     $package = $event->package;
 
-    if (!$order->shippingAddress) {
+    if (!$order->completionDate && !$order->shippingAddress) {
         $event->isValid = false;
         $event->errors = [
             ['key' => 'shipping-unavailable', 'message' => 'Shipping quotes are temporarily unavailable.'],
@@ -155,7 +157,7 @@ Event::on(Webhooks::class, Webhooks::EVENT_ON_ORDER_NOTIFICATION_CREATED, functi
 ## Product Events
 
 ### The `productInventoryChange` Event
-The event that is triggered after an order is completed, before Snipcart adjusts the inventory of a product in the order. It’s triggered once for each order item when **Reduce Item Quantities** is enabled.
+The event that is triggered after an order is completed, before Snipcart adjusts the inventory of a product in the order. It’s triggered once for each order item when **Reduce Item Quantities** is enabled, as long as an entry has the item’s SKU and an inventory value in its Product Details field.
 
 The event receives the `element` that holds the Product Details field and the `quantity` to adjust its inventory by, which is the negative of the quantity ordered. Changes you make to `$event->quantity` are used for the adjustment. Set it to `0` to leave the inventory unchanged.
 

@@ -26,7 +26,7 @@ php craft snipcart/verify/check-orders 0 10
 ::: reference
 ### `snipcart/cleanup`
 
-Drops the `snipcart_product_details` database table, deleting all stored Product Details field values. This can’t be undone, so only run it when you’re removing Snipcart’s data, and back up your database first.
+Drops the `snipcart_product_details` database table. Product Details values are stored with each element’s content, so they aren’t deleted. The field still checks this table for elements that have no saved value and shows an error when it’s missing, so only run this command when you’re removing Snipcart. This can’t be undone, so back up your database first.
 
 ```shell
 php craft snipcart/cleanup

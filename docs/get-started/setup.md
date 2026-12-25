@@ -25,7 +25,7 @@ Order Comments and gift notes are explained more in [their own section](docs:fea
 There's nothing to set here, but this part is important: use this URL to [link Snipcart and Craft with webhooks](docs:webhooks/setup).
 
 ### Logging
-Caching is enabled and somewhat conservative to balance timeliness and speed, but here you can adjust that and optionally turn on webhook logging [that could help with troubleshooting](docs:troubleshooting/logging).
+Caching is enabled and somewhat conservative to balance timeliness and speed, and you can adjust that here. Valid webhook requests are always logged. You can change how long they're kept, and turn on logging for custom shipping rates [to help with troubleshooting](docs:troubleshooting/logging).
 
 ### Shipping
 If you've set up a ShipStation account and want the Snipcart plugin to get live rates or forward orders, this is where you'll need to add your credentials along with a _Ship From_ address.

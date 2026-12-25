@@ -1,6 +1,6 @@
 # Queries
 
-Snipcart doesn’t add its own top-level GraphQL queries. Instead, you query the element that holds a [Product Details field](docs:feature-tour/products) through Craft’s own queries, such as `entries`, and select the product details you need. GraphQL requires Craft Pro.
+Snipcart doesn’t add its own top-level GraphQL queries. Instead, you query the element that holds a [Product Details field](docs:feature-tour/products) through Craft’s own queries, such as `entries`, and select the product details you need.
 
 ## Prepare a Schema
 

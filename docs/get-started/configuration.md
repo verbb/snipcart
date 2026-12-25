@@ -17,6 +17,14 @@ All other settings keep their defaults. Add any further settings you want to cha
 ## Configuration Options
 
 ::: reference
+### `pluginName`
+
+**Type:** `string` · **Default:** `'Snipcart'`
+
+The name shown for the plugin in the control panel's navigation and above its permissions.
+:::
+
+::: reference
 ### `publicApiKey`
 
 **Type:** `string|null` · **Default:** `null`
@@ -180,12 +188,13 @@ return [
         // ...
         'shipFromAddress' => [
             'name' => '',
+            'companyName' => '',
             'address1' => '',
             'address2' => '',
             'city' => '',
-            'state' => '',
-            'zip' => '',
-            'country' => '',
+            'province' => '', // Two-character code
+            'postalCode' => '',
+            'country' => '', // Two-character code
             'phone' => '',
             'email' => '',
         ],
@@ -224,14 +233,6 @@ The secret API key for test server-side requests.
 **Type:** `array` · **Default:** `['usd']`
 
 The currency codes enabled for the store. The default enables US dollars.
-:::
-
-::: reference
-### `providers`
-
-**Type:** `array` · **Default:** `[]`
-
-Provider configuration for shipping integrations. Keep provider-specific options with the relevant shipping setup.
 :::
 
 ::: reference
