@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.2 - 2026-12-28
+
+### Fixed
+- Fix the changelog URL by renaming the changelog file.
+
 ## 1.7.1 - 2026-11-30
 
 ### Changed
