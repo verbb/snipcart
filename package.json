@@ -15,12 +15,12 @@
         "build:kit": "vite build --mode kit"
     },
     "dependencies": {
-        "@verbb/plugin-kit-web": "^2.6.1",
+        "@verbb/plugin-kit-web": "^2.6.2",
         "apexcharts": "3.42.0",
         "clipboard": "^2.0.11"
     },
     "devDependencies": {
-        "vite": "^8.3.8"
+        "vite": "^8.4.6"
     },
     "author": "Verbb",
     "license": "proprietary"
