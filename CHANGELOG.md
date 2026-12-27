@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Changed
+- Updated Plugin Kit to 2.6.1.
+
 ### Fixed
 - Fixed completed orders not being sent to ShipStation when the order comments or gift note field name setting is empty, or when an item has no custom fields.
 - Fixed completed orders failing after they were sent to ShipStation, which stopped inventory from being reduced and notification emails from being sent.

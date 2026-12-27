@@ -12,19 +12,15 @@
         "build:field-product-details": "vite build --mode field-product-details",
         "build:settings-discount": "vite build --mode settings-discount",
         "build:settings-plugin": "vite build --mode settings-plugin",
-        "build:kit": "vite build --mode kit",
-        "lint": "eslint src/web/assets/cp/src vite.config.mjs eslint.config.mjs"
+        "build:kit": "vite build --mode kit"
     },
     "dependencies": {
-        "@verbb/plugin-kit-web": "^2.3.0",
+        "@verbb/plugin-kit-web": "^2.6.1",
         "apexcharts": "3.42.0",
         "clipboard": "^2.0.11"
     },
     "devDependencies": {
-        "@eslint/js": "^10.0.1",
-        "eslint": "^10.15.0",
-        "globals": "^17.14.0",
-        "vite": "^8.3.5"
+        "vite": "^8.3.8"
     },
     "author": "Verbb",
     "license": "proprietary"
