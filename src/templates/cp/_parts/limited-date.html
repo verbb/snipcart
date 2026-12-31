@@ -1,4 +1,4 @@
-{% set id = (id ?? 'date' ~ random()) ~ '-date' -%}
+{% set id = ((id ?? 'date') ~ random()) ~ '-date' -%}
 {% set name = name ?? null -%}
 {% set value = value ?? null -%}
 {% set minDate = minDate ?? null %}

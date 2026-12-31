@@ -16,7 +16,7 @@
                 {%- if reattempt[order.invoiceNumber] is defined %}
                     {%- if reattempt[order.invoiceNumber] == true -%}
                         , re-sent successfully.
-                    {%- else if reattempt[order.invoiceNumber] == false -%}
+                    {%- elseif reattempt[order.invoiceNumber] == false -%}
                         , failed to re-send.
                     {%- endif -%}
                 {%- endif -%}

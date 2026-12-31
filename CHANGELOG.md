@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Fixed the `snipcart/verify/check-orders` console command failing when it emails admins about orders missing from ShipStation.
+- Fixed code that’s deprecated in PHP 8.4 and later.
+
 ## 3.2.1 - 2026-12-28
 
 ### Changed

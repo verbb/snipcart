@@ -133,21 +133,21 @@ class ProductDetails extends Model
         return (float)$this->{$dimension};
     }
 
-    public function hasDimensions(ProductDetails $model = null): bool
+    public function hasDimensions(?ProductDetails $model = null): bool
     {
         $instance = $model ?? $this;
 
         return ! empty($instance->length) || ! empty($instance->width) || ! empty($instance->height);
     }
 
-    public function hasAllDimensions(ProductDetails $model = null): bool
+    public function hasAllDimensions(?ProductDetails $model = null): bool
     {
         $instance = $model ?? $this;
 
         return ! empty($instance->length) && ! empty($instance->width) && ! empty($instance->height);
     }
 
-    public function isShippable(ProductDetails $model = null): bool
+    public function isShippable(?ProductDetails $model = null): bool
     {
         return ($model ?? $this)->shippable;
     }

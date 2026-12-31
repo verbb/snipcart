@@ -50,7 +50,7 @@ class Fields extends Component
         return $this->saveRecord($data, $element->siteId ?? $currentSiteId, $element->getId(), $field->id);
     }
 
-    public function getProductDetailsField(ProductDetails $field, ElementInterface $element = null, mixed $value = null): ?ProductDetailsModel
+    public function getProductDetailsField(ProductDetails $field, ?ElementInterface $element = null, mixed $value = null): ?ProductDetailsModel
     {
         // if we’ve already got a model, just give it back
         if ($value instanceof ProductDetailsModel) {

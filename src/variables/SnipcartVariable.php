@@ -54,7 +54,7 @@ class SnipcartVariable
         return Snipcart::$plugin->getSettings()->getDefaultCurrencySymbol();
     }
 
-    public function formatCurrency(mixed $value, string $currencyType = null): string
+    public function formatCurrency(mixed $value, ?string $currencyType = null): string
     {
         return FormatHelper::formatCurrency($value, $currencyType);
     }

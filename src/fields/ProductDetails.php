@@ -73,12 +73,12 @@ class ProductDetails extends Field
         parent::__construct($config);
     }
 
-    public function normalizeValue(mixed $value, ElementInterface $element = null): mixed
+    public function normalizeValue(mixed $value, ?ElementInterface $element = null): mixed
     {
         return Snipcart::$plugin->getFields()->getProductDetailsField($this, $element, $value);
     }
 
-    public function serializeValue(mixed $value, ElementInterface $element = null): mixed
+    public function serializeValue(mixed $value, ?ElementInterface $element = null): mixed
     {
         if ($value !== null) {
             foreach ($value as $k => $v) {

@@ -43,7 +43,7 @@ class Notifications extends Component
         $this->errors = $errors;
     }
 
-    public function setEmailTemplate(string $htmlTemplate, string $textTemplate = null, bool $frontend = false): void
+    public function setEmailTemplate(string $htmlTemplate, ?string $textTemplate = null, bool $frontend = false): void
     {
         $this->htmlEmailTemplate = $htmlTemplate;
         $this->textEmailTemplate = $textTemplate;

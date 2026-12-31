@@ -17,7 +17,7 @@ class ShippingRateException extends Exception
     // Public Properties
     // =========================================================================
 
-    public function __construct(ShippingRateEvent $shippingRateEvent, string $message = null, int $code = 0, Throwable $throwable = null)
+    public function __construct(ShippingRateEvent $shippingRateEvent, ?string $message = null, int $code = 0, ?Throwable $throwable = null)
     {
         $this->event = $shippingRateEvent;
 
